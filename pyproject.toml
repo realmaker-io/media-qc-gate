@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-qc-gate"
+version = "0.1.0"
+description = "Open-source empirical quality-control benchmark & fal.App serverless GPU gate for multi-model AI video (character drift, lip-sync offset, upscale temporal flicker, physical vocation realism)."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "RootKnow Global Inc.", email = "foundation@realmaker.io"}
+]
+keywords = ["video-qc", "generative-video", "benchmark", "fal", "lip-sync", "character-consistency", "temporal-flicker"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "Pillow>=10.0.0",
+  "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+fal = [
+  "fal>=0.20.0",
+  "fastapi>=0.110.0",
+]
+gpu = [
+  "numpy>=1.26.0",
+  "torch>=2.2.0",
+  "open-clip-torch>=2.24.0",
+  "opencv-python-headless>=4.9.0",
+]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+media-qc-gate = "media_qc_gate.cli:main"
+
+[project.urls]
+Homepage = "https://rootknow.com/research"
+Repository = "https://github.com/realmaker-io/media-qc-gate"
+Issues = "https://github.com/realmaker-io/media-qc-gate/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

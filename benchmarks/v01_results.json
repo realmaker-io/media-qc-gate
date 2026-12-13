@@ -1,0 +1,106 @@
+{
+  "schema_version": "media-qc-gate-benchmark/v0.1",
+  "generated_at_utc": "2026-12-13T10:40:26Z",
+  "total_cases": 6,
+  "matched_cases": 6,
+  "accuracy_pct": 100.0,
+  "cases": [
+    {
+      "case_id": "case_01_clean_talking",
+      "label": "Clean 720p CFR talking subject (0 ms sync)",
+      "expected_verdict": "PASS",
+      "actual_verdict": "PASS",
+      "matched_expectation": true,
+      "overall_score": 95.4,
+      "character_drift_max": 0.0151,
+      "lipsync_offset_ms": 41.7,
+      "flicker_index": 0.00054,
+      "realism_score": 100.0,
+      "elapsed_ms": 340.6,
+      "defects": []
+    },
+    {
+      "case_id": "case_02_character_drift",
+      "label": "Mid-clip identity & wardrobe swap (no LoRA lock)",
+      "expected_verdict": "BLOCK",
+      "actual_verdict": "BLOCK",
+      "matched_expectation": true,
+      "overall_score": 69.8,
+      "character_drift_max": 0.4196,
+      "lipsync_offset_ms": 83.3,
+      "flicker_index": 0.00099,
+      "realism_score": 100.0,
+      "elapsed_ms": 378.5,
+      "defects": [
+        "severe_character_drift:max=0.420",
+        "lipsync_offset_warn:+83.3ms"
+      ]
+    },
+    {
+      "case_id": "case_03_lipsync_250ms",
+      "label": "Audio-visual lip-sync lag (+250 ms offset)",
+      "expected_verdict": "BLOCK",
+      "actual_verdict": "BLOCK",
+      "matched_expectation": true,
+      "overall_score": 78.9,
+      "character_drift_max": 0.0151,
+      "lipsync_offset_ms": 291.7,
+      "flicker_index": 0.00054,
+      "realism_score": 100.0,
+      "elapsed_ms": 305.0,
+      "defects": [
+        "lipsync_desync_exceeded:+291.7ms"
+      ]
+    },
+    {
+      "case_id": "case_04_upscale_flicker",
+      "label": "Frame-alternating upscale luminance flicker",
+      "expected_verdict": "BLOCK",
+      "actual_verdict": "BLOCK",
+      "matched_expectation": true,
+      "overall_score": 42.1,
+      "character_drift_max": 0.4303,
+      "lipsync_offset_ms": null,
+      "flicker_index": 0.36854,
+      "realism_score": 100.0,
+      "elapsed_ms": 274.5,
+      "defects": [
+        "severe_character_drift:max=0.430",
+        "severe_temporal_flicker:index=0.3685",
+        "severe_upscale_detail_jitter:ratio=0.508"
+      ]
+    },
+    {
+      "case_id": "case_05_realism_plastic",
+      "label": "Low-res overexposed plastic-smeared clip (320x180)",
+      "expected_verdict": "BLOCK",
+      "actual_verdict": "BLOCK",
+      "matched_expectation": true,
+      "overall_score": 62.4,
+      "character_drift_max": 0.15,
+      "lipsync_offset_ms": null,
+      "flicker_index": 0.0,
+      "realism_score": 20.0,
+      "elapsed_ms": 213.3,
+      "defects": [
+        "low_resolution:320x180",
+        "blown_white_clipping:82.3%",
+        "plastic_smeared_texture:sharpness=0.04"
+      ]
+    },
+    {
+      "case_id": "case_06_clean_broll_silent",
+      "label": "Clean 720p CFR silent workshop B-roll",
+      "expected_verdict": "PASS",
+      "actual_verdict": "PASS",
+      "matched_expectation": true,
+      "overall_score": 99.9,
+      "character_drift_max": 0.0001,
+      "lipsync_offset_ms": null,
+      "flicker_index": 0.00005,
+      "realism_score": 100.0,
+      "elapsed_ms": 261.4,
+      "defects": []
+    }
+  ]
+}
